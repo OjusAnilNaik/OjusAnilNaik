@@ -12,7 +12,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/OjusAnilNaik/OjusAnilNaik/terminal/terminal.svg" width="100%" alt="About me terminal" />
+<img src="https://raw.githubusercontent.com/OjusAnilNaik/OjusAnilNaik/terminal/terminal.svg?v=2" width="100%" alt="About me terminal" />
 
 <table width="100%"><tr><td align="center">
 <img src="./assets/bar-stack.svg" width="100%" alt="Tech stack" />
