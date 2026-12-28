@@ -41,7 +41,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&bg_color=0d1117&title_color=a855f7&icon_color=3b82f6&text_color=c9d1d9&border_color=30363d
+          options: username=${{ github.repository_owner }}&disable_animations=true&show_icons=true&bg_color=0d1117&title_color=a855f7&icon_color=3b82f6&text_color=c9d1d9&border_color=30363d
           path: profile/stats.svg
           token: ${{ env.TOKEN }}
           fail_on_error: "true"
@@ -51,7 +51,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&bg_color=0d1117&title_color=a855f7&text_color=c9d1d9&border_color=30363d
+          options: username=${{ github.repository_owner }}&disable_animations=true&layout=compact&langs_count=8&bg_color=0d1117&title_color=a855f7&text_color=c9d1d9&border_color=30363d
           path: profile/top-langs.svg
           token: ${{ env.TOKEN }}
           fail_on_error: "true"
@@ -60,7 +60,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
-          options: user=${{ github.repository_owner }}&background=0d1117&border=30363d&ring=a855f7&fire=3b82f6&currStreakNum=c9d1d9&sideNums=c9d1d9&currStreakLabel=a855f7&sideLabels=3b82f6&dates=8b98a5
+          options: user=${{ github.repository_owner }}&disable_animations=true&background=0d1117&border=30363d&ring=a855f7&fire=3b82f6&currStreakNum=c9d1d9&sideNums=c9d1d9&currStreakLabel=a855f7&sideLabels=3b82f6&dates=8b98a5
           path: profile/streak.svg
           token: ${{ env.TOKEN }}
 
@@ -71,10 +71,14 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: profile/snake.svg?color_dots=#161b22,#bfdbfe,#60a5fa,#2563eb,#1e40af&color_snake=#00d4ff
 
+      - name: Build section cards
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/cards.py
+
       - name: Commit and push
         if: ${{ !cancelled() }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in profile profile-3d-contrib; do [ -d "$d" ] && git add "$d"; done
+          for d in profile profile-3d-contrib cards; do [ -d "$d" ] && git add "$d"; done
           git diff --staged --quiet || (git commit -m "Update profile visuals" && git push)

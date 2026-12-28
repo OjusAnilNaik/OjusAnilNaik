@@ -14,24 +14,10 @@
 
 <img src="https://raw.githubusercontent.com/OjusAnilNaik/OjusAnilNaik/terminal/terminal.svg?v=2" width="100%" alt="About me terminal" />
 
-<table width="100%"><tr><td align="center">
-<img src="./assets/bar-stack.svg" width="100%" alt="Tech stack" />
-<img src="https://skillicons.dev/icons?i=python,js,ts,html,css,react,nodejs,mongodb,postgres,git,github,vscode&theme=dark&perline=6" alt="Python, JavaScript, TypeScript, HTML, CSS, React, Node.js, MongoDB, PostgreSQL, Git, GitHub, VS Code" />
-</td></tr></table>
-<table width="100%"><tr><td align="center">
-<img src="./assets/bar-graph.svg" width="100%" alt="3D contributions" />
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D contribution graph" />
-</td></tr></table>
-<table width="100%"><tr><td align="center">
-<img src="./assets/bar-stats.svg" width="100%" alt="GitHub stats" />
-<img src="./profile/stats.svg" width="49%" alt="GitHub statistics" />
-<img src="./profile/streak.svg" width="49%" alt="Contribution streak" />
-<img src="./profile/top-langs.svg" width="60%" alt="Most used languages" />
-</td></tr></table>
-<table width="100%"><tr><td align="center">
-<img src="./assets/bar-snake.svg" width="100%" alt="Contribution snake" />
-<img src="./profile/snake.svg" width="100%" alt="Snake eating contributions" />
-</td></tr></table>
+<img src="./cards/stack.svg" width="100%" alt="Tech stack" />
+<img src="./cards/graph.svg" width="100%" alt="3D contribution graph" />
+<img src="./cards/stats.svg" width="100%" alt="GitHub statistics" />
+<img src="./cards/snake.svg" width="100%" alt="Contribution snake" />
 
 <img src="https://komarev.com/ghpvc/?username=OjusAnilNaik&label=PROFILE+VIEWS&color=7c3aed&style=for-the-badge" alt="Profile views" />
 
