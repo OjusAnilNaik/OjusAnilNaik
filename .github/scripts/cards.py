@@ -6,7 +6,7 @@ import re
 import urllib.request
 
 # Edit your tech stack here (icon names from skillicons.dev)
-ICONS = "python,js,ts,html,css,react,nodejs,mongodb,postgres,git,github,vscode"
+ICONS = "python,js,ts,html,css,react,nodejs,mongodb,postgres,git,github,vscode,linux,java,cpp,c,mysql,ubuntu"
 ICON_URL = f"https://skillicons.dev/icons?i={ICONS}&theme=dark&perline=6"
 PURPLE, BLUE = "#c44dff", "#00d4ff"
 
