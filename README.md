@@ -33,6 +33,6 @@
 <img src="./profile/snake.svg" width="100%" alt="Snake eating contributions" />
 </td></tr></table>
 
-<img src="https://komarev.com/ghpvc/?username=Ojus&label=PROFILE+VIEWS&color=7c3aed&style=for-the-badge" alt="Profile views" />
+<img src="https://komarev.com/ghpvc/?username=OjusAnilNaik&label=PROFILE+VIEWS&color=7c3aed&style=for-the-badge" alt="Profile views" />
 
 </div>
