@@ -1,0 +1,37 @@
+name: About Me terminal
+
+on:
+  workflow_dispatch: # only people with write access can run this
+    inputs:
+      show_photo:
+        description: Show my photo to the public
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Draw terminal
+        run: python3 .github/scripts/terminal.py out/terminal.svg
+        env:
+          SHOW_PHOTO: ${{ inputs.show_photo }}
+          PHOTO_B64: ${{ secrets.PHOTO_B64 }}
+
+      # One fresh commit each time, so old photos don't stay in branch history
+      - name: Publish to the terminal branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          git init -q -b terminal
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add terminal.svg
+          git commit -qm "Update terminal"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" terminal

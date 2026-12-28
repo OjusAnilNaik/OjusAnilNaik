@@ -1,0 +1,20 @@
+{
+  "type": "rainbow",
+  "backgroundColor": "#0d1117",
+  "foregroundColor": "#c9d1d9",
+  "strongColor": "#00d4ff",
+  "weakColor": "#8b98a5",
+  "radarColor": "#bc13fe",
+  "saturation": "50%",
+  "contribLightness": [
+    "20%",
+    "30%",
+    "35%",
+    "40%",
+    "50%"
+  ],
+  "duration": "10s",
+  "hueRatio": -7,
+  "fileName": "profile-night-rainbow.svg",
+  "growingAnimation": true
+}
