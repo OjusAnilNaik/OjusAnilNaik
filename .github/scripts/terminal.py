@@ -49,9 +49,22 @@ if show:
         f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{photo}"/>'
     )
 else:
+    # A separate 14x14 image: the real photo is never written to the file
+    with open(".github/scripts/blurred-face.b64", encoding="utf-8") as f:
+        blurred = f.read().strip()
     picture = (
-        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{PURPLE}" stroke-width="2" stroke-dasharray="10 8"/>'
-        f'<text x="{cx}" y="{cy + 6}" text-anchor="middle" fill="{BLUE}">[ photo hidden ]</text>'
+        f'<clipPath id="face"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
+        '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>'
+        f'<g clip-path="url(#face)"><image x="{cx - r - 20}" y="{cy - r - 20}" width="{2 * r + 40}" height="{2 * r + 40}" '
+        f'filter="url(#soft)" href="data:image/jpeg;base64,{blurred}"/></g>'
+        f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{PURPLE}" stroke-width="2"/>'
+    )
+    lines = textwrap.wrap(about.get("hidden_message", "My face is on a coffee break \u2615"), 22)
+    box = len(lines) * 24 + 16
+    picture += f'<rect x="{cx - 125}" y="{cy - box / 2}" width="250" height="{box}" rx="10" fill="#0d1117" opacity="0.85"/>'
+    picture += "".join(
+        f'<text x="{cx}" y="{cy + 6 + (n - (len(lines) - 1) / 2) * 24}" text-anchor="middle" fill="{BLUE}">{escape(line)}</text>'
+        for n, line in enumerate(lines)
     )
 
 svg = (
