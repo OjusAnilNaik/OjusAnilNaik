@@ -71,6 +71,10 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: profile/snake.svg?color_dots=#161b22,#bfdbfe,#60a5fa,#2563eb,#1e40af&color_snake=#00d4ff
 
+      - name: Apply gem tiles to snake
+        if: ${{ !cancelled() }}
+        run: python3 .github/scripts/gem-snake.py
+
       - name: Build section cards
         if: ${{ !cancelled() }}
         run: python3 .github/scripts/cards.py
